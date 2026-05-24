@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuk Madeira City Tours - Funchal's Most Personal Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #0A7E8C;
+    --teal-dark: #065f6b;
+    --teal-light: #13a8bb;
+    --gold: #F5C842;
+    --gold-dark: #d4a820;
+    --cream: #FAF7F0;
+    --cream-dark: #f0ebe0;
+    --terra: #C0552A;
+    --terra-light: #d4673b;
+    --charcoal: #1A1A2E;
+    --charcoal-mid: #2d2d45;
+    --warm-gray: #8a8070;
+    --white: #ffffff;
+    --shadow-warm: 0 4px 30px rgba(26,26,46,0.12);
+    --shadow-card: 0 8px 40px rgba(26,26,46,0.10);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.15;
+  }
+
+  /* ──────────── NAVBAR ──────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(250,247,240,0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(10,126,140,0.1);
+    padding: 0.7rem 2rem;
+    box-shadow: 0 2px 20px rgba(26,26,46,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  nav.scrolled .nav-logo { color: var(--charcoal); }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.03em;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--charcoal); }
+  .nav-links a:hover { color: var(--gold); }
+  nav.scrolled .nav-links a:hover { color: var(--teal); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--charcoal) !important;
+    padding: 0.55rem 1.25rem;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold-dark) !important; transform: translateY(-1px); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  nav.scrolled .hamburger span { background: var(--charcoal); }
+
+  /* ──────────── HERO ──────────── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(160deg, rgba(10,126,140,0.6) 0%, rgba(26,26,46,0.75) 60%, rgba(192,85,42,0.3) 100%),
+      url('https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=1800&q=85') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(245,200,66,0.08) 0%, transparent 60%);
+  }
+
+  /* Azulejo tile border accent */
+  .hero-tile-accent {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, var(--teal) 0px, var(--teal) 20px, var(--gold) 20px, var(--gold) 40px, var(--terra) 40px, var(--terra) 60px, var(--cream) 60px, var(--cream) 80px);
+    opacity: 0.6;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 860px;
+    padding: 2rem;
+    animation: heroFadeUp 1.2s ease forwards;
+  }
+
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.75rem;
+    animation: heroFadeUp 1.2s ease 0.2s both;
+  }
+  .hero-badge .stars { color: var(--gold); letter-spacing: -1px; }
+
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+    animation: heroFadeUp 1.2s ease 0.35s both;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.82);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    animation: heroFadeUp 1.2s ease 0.5s both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: heroFadeUp 1.2s ease 0.65s both;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    padding: 0.95rem 2.2rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(10,126,140,0.4);
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(10,126,140,0.5); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.6);
+    padding: 0.95rem 2.2rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.15); border-color: var(--white); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: heroFadeUp 1.2s ease 1s both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse { 50% { opacity: 0.3; } }
+
+  /* ──────────── TRUST BAR ──────────── */
+  .trust-bar {
+    background: var(--charcoal);
+    padding: 1.1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+  }
+  .trust-item .icon { font-size: 1rem; }
+  .trust-item strong { color: var(--gold); font-weight: 500; }
+
+  /* ──────────── SECTION WRAPPER ──────────── */
+  section { padding: 6rem 1.5rem; }
+
+  .container { max-width: 1180px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 28px;
+    height: 1.5px;
+    background: var(--teal);
+    display: inline-block;
+  }
+
+  .section-title {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    color: var(--charcoal);
+  }
+  .section-title em { color: var(--teal); font-style: italic; }
+
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--warm-gray);
+    max-width: 560px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ──────────── WHY TUK TUK ──────────── */
+  .why-section { background: var(--white); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .why-card {
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border: 1px solid transparent;
+  }
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--teal);
+    border-radius: 4px 0 0 4px;
+    transform: scaleY(0);
+    transition: transform 0.4s ease;
+    transform-origin: bottom;
+  }
+  .why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); border-color: rgba(10,126,140,0.1); }
+  .why-card:hover::before { transform: scaleY(1); }
+
+  .why-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+  .why-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--charcoal);
+  }
+  .why-card p {
+    font-size: 0.92rem;
+    color: var(--warm-gray);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* Azulejo accent pattern */
+  .azulejo-strip {
+    height: 6px;
+    background: repeating-linear-gradient(90deg,
+      var(--teal) 0px, var(--teal) 24px,
+      var(--gold) 24px, var(--gold) 48px,
+      var(--terra) 48px, var(--terra) 72px,
+      var(--cream-dark) 72px, var(--cream-dark) 96px
+    );
+    opacity: 0.4;
+    margin: 0;
+  }
+
+  /* ──────────── TOURS ──────────── */
+  .tours-section { background: var(--cream); }
+
+  .tours-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .tour-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .tour-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+  }
+  .tour-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(26,26,46,0.15); }
+
+  .tour-img {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tour-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .tour-card:hover .tour-img img { transform: scale(1.08); }
+
+  .tour-badge {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    background: var(--white);
+    color: var(--charcoal);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0.7rem;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+
+  .tour-price-tag {
+    position: absolute;
+    bottom: 1rem; right: 1rem;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.35rem 0.8rem;
+    border-radius: 50px;
+  }
+  .tour-price-tag span { font-size: 1.1rem; font-weight: 700; }
+
+  .tour-body {
+    padding: 1.75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .tour-body h3 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--charcoal);
+  }
+  .tour-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+  }
+  .tour-tag {
+    background: var(--cream);
+    color: var(--warm-gray);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 50px;
+    border: 1px solid var(--cream-dark);
+  }
+  .tour-body p {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    flex: 1;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+
+  .btn-tour {
+    background: var(--cream);
+    color: var(--teal);
+    border: 1.5px solid var(--teal);
+    padding: 0.7rem 1.5rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+  .btn-tour:hover { background: var(--teal); color: var(--white); }
+
+  /* ──────────── GALLERY ──────────── */
+  .gallery-section { background: var(--charcoal); padding: 6rem 1.5rem; }
+  .gallery-section .section-label { color: var(--gold); }
+  .gallery-section .section-label::before { background: var(--gold); }
+  .gallery-section .section-title { color: var(--white); }
+  .gallery-section .section-title em { color: var(--gold); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .gallery-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    filter: saturate(0.85);
+  }
+  .gallery-item:hover img { transform: scale(1.06); filter: saturate(1.1); }
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,126,140,0.4) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; min-height: 340px; }
+  .gallery-item:nth-child(2) { min-height: 160px; }
+  .gallery-item:nth-child(3) { min-height: 160px; }
+  .gallery-item:nth-child(4) { min-height: 160px; }
+  .gallery-item:nth-child(5) { min-height: 160px; }
+  .gallery-item:nth-child(6) { grid-column: span 2; min-height: 160px; }
+
+  /* ──────────── REVIEWS ──────────── */
+  .reviews-section {
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .reviews-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(10,126,140,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  .reviews-header { text-align: center; margin-bottom: 3.5rem; }
+  .reviews-header .section-label { justify-content: center; }
+  .reviews-header .section-label::before { display: none; }
+
+  .reviews-track {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .review-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    transition: transform 0.3s ease;
+    border-left: 3px solid transparent;
+  }
+  .review-card:hover { transform: translateY(-4px); border-left-color: var(--teal); }
+
+  .review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 1rem; }
+  .review-quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--cream-dark);
+    line-height: 0.5;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .review-card blockquote {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--charcoal);
+    font-style: italic;
+    margin-bottom: 1.25rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .review-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 600;
+    font-family: 'Cormorant Garamond', serif;
+    flex-shrink: 0;
+  }
+  .review-name { font-weight: 500; font-size: 0.88rem; color: var(--charcoal); }
+  .review-meta { font-size: 0.77rem; color: var(--warm-gray); }
+
+  .tripadvisor-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-warm);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .ta-logo { font-size: 2rem; }
+  .ta-text { font-size: 0.82rem; color: var(--warm-gray); }
+  .ta-text strong { color: var(--charcoal); display: block; font-size: 1rem; }
+  .ta-stars { color: #34E0A1; font-size: 1rem; }
+
+  /* ──────────── GUIDES ──────────── */
+  .guides-section { background: var(--white); }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .guide-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--cream);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .guide-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+  .guide-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+  .guide-card:hover::after { transform: scaleX(1); }
+
+  .guide-photo {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    margin: 0 auto 1.25rem;
+    overflow: hidden;
+    border: 3px solid var(--teal);
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+  }
+  .guide-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .guide-role {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .guide-card p {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    line-height: 1.65;
+    font-weight: 300;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+  }
+
+  /* ──────────── HOW IT WORKS ──────────── */
+  .how-section { background: var(--teal); }
+  .how-section .section-label { color: rgba(255,255,255,0.6); }
+  .how-section .section-label::before { background: rgba(255,255,255,0.4); }
+  .how-section .section-title { color: var(--white); }
+
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+    position: relative;
+  }
+
+  .steps-row::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    left: calc(16.666% + 1rem);
+    right: calc(16.666% + 1rem);
+    height: 1px;
+    background: rgba(255,255,255,0.25);
+    z-index: 0;
+  }
+
+  .step-card {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1.25rem;
+    color: var(--gold);
+    transition: all 0.3s;
+  }
+  .step-card:hover .step-num { background: var(--gold); border-color: var(--gold); color: var(--charcoal); transform: scale(1.1); }
+  .step-card h3 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .step-card p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ──────────── BOOKING ──────────── */
+  .booking-section { background: var(--cream); }
+
+  .booking-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(26,26,46,0.15);
+  }
+
+  .booking-left {
+    position: relative;
+    min-height: 600px;
+    background:
+      linear-gradient(160deg, rgba(10,126,140,0.7) 0%, rgba(26,26,46,0.6) 100%),
+      url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900&q=80') center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem;
+    color: var(--white);
+  }
+
+  .booking-left h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+  }
+  .booking-left p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #25D366;
+    color: var(--white);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    width: fit-content;
+  }
+  .wa-btn:hover { background: #1fba59; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+
+  .booking-right {
+    background: var(--white);
+    padding: 3rem;
+  }
+  .booking-right h3 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .booking-right > p {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .form-group.full { grid-column: span 2; }
+  .form-group label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    background: var(--cream);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--teal); background: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-note {
+    font-size: 0.77rem;
+    color: var(--teal);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .btn-submit {
+    width: 100%;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.02em;
+  }
+  .btn-submit:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(10,126,140,0.35); }
+
+  /* ──────────── FOOTER ──────────── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.65);
+    padding: 4rem 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  footer::before {
+    content: '🌿';
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    font-size: 12rem;
+    opacity: 0.04;
+    transform: rotate(-30deg);
+    pointer-events: none;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .nav-logo { color: var(--white) !important; }
+  .footer-brand p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    margin: 1rem 0 1.5rem;
+    font-weight: 300;
+    max-width: 280px;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .social-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .social-icon:hover { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+  .footer-col h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 1.5rem; }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-azulejo {
+    height: 4px;
+    background: repeating-linear-gradient(90deg,
+      var(--teal) 0px, var(--teal) 16px,
+      var(--gold) 16px, var(--gold) 32px,
+      var(--terra) 32px, var(--terra) 48px,
+      rgba(255,255,255,0.15) 48px, rgba(255,255,255,0.15) 64px
+    );
+    margin-bottom: 3rem;
+    opacity: 0.5;
+  }
+
+  /* ──────────── WHATSAPP FLOAT ──────────── */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    text-decoration: none;
+    transition: all 0.3s;
+    animation: waPulse 3s ease infinite;
+  }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.75), 0 0 0 8px rgba(37,211,102,0.1); }
+  }
+
+  /* ──────────── SCROLL ANIMATIONS ──────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+  .fade-up-delay-4 { transition-delay: 0.4s; }
+
+  /* ──────────── RESPONSIVE ──────────── */
+  @media (max-width: 1024px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .guides-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .gallery-item:nth-child(6) { grid-column: span 1; }
+    .tour-cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 4rem 1.25rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .tour-cards { grid-template-columns: 1fr; }
+    .reviews-track { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr; }
+    .steps-row::before { display: none; }
+    .booking-wrap { grid-template-columns: 1fr; }
+    .booking-left { min-height: 300px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: span 1; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .tours-header { flex-direction: column; align-items: flex-start; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1) { grid-column: span 2; min-height: 220px; }
+  }
+
+  @media (max-width: 480px) {
+    .trust-bar { gap: 1.25rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(6) { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">🛺 Tuk <span>Madeira</span></a>
+  <ul class="nav-links">
+    <li><a href="#tours">Tours</a></li>
+    <li><a href="#guides">Guides</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-tile-accent"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="stars">★★★★★</span>
+      5.0 · Rated Excellent on TripAdvisor · 200+ Reviews
+    </div>
+    <h1>Discover Funchal<br><em>Like Never Before</em></h1>
+    <p class="hero-sub">Private tuk-tuk tours through Madeira's most breathtaking streets, viewpoints, and hidden gems, led by passionate local guides who know every cobblestone by heart.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">🗓 Book Your Tour</a>
+      <a href="#tours" class="btn-ghost">Explore Tours →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="icon">⭐</span><strong>5.0 Stars</strong>&nbsp;TripAdvisor</div>
+  <div class="trust-item"><span class="icon">🛳️</span>Cruise Port <strong>Pick-Up</strong>&nbsp;Included</div>
+  <div class="trust-item"><span class="icon">🇵🇹</span><strong>100% Local</strong>&nbsp;Guides</div>
+  <div class="trust-item"><span class="icon">🎯</span><strong>Fully Personalised</strong>&nbsp;Routes</div>
+  <div class="trust-item"><span class="icon">💬</span><strong>Free Cancellation</strong>&nbsp;24h Notice</div>
+</div>
+
+<div class="azulejo-strip"></div>
+
+<!-- WHY TUK TUK -->
+<section class="why-section" id="about">
+  <div class="container">
+    <p class="section-label fade-up">Why Choose Us</p>
+    <h2 class="section-title fade-up">There's no better way<br>to <em>feel</em> Funchal</h2>
+    <p class="section-intro fade-up">A big bus shows you the city. A tuk-tuk lets you live it, squeezing through ancient alleys, pausing at secret viewpoints, and hearing stories that aren't in any guidebook.</p>
+    <div class="why-grid">
+      <div class="why-card fade-up fade-up-delay-1">
+        <span class="why-icon">🛺</span>
+        <h3>Go Where Buses Can't</h3>
+        <p>The narrow cobblestone streets of Funchal's old town, hidden viewpoints, and tucked-away miradouros are the best parts of Madeira — and they're only reachable in a tuk-tuk. You'll see things most visitors never find.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-2">
+        <span class="why-icon">🗺️</span>
+        <h3>Local Expert Guides</h3>
+        <p>Meet Andrea, Carla, Luís, and Thiago — real Madeirans who've watched this island grow and change. Their personal stories and insider knowledge transform a tour into a conversation with a knowledgeable local friend.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-3">
+        <span class="why-icon">❤️</span>
+        <h3>Fully Personalised</h3>
+        <p>Just arrived by cruise ship? Staying at a hotel in the hills? Want to linger longer at the botanical garden? We adapt to <em>you</em> — hotel pick-up, cruise port timing, custom stops — nothing is too much trouble.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="azulejo-strip"></div>
+
+<!-- TOURS -->
+<section class="tours-section" id="tours">
+  <div class="container">
+    <div class="tours-header">
+      <div>
+        <p class="section-label fade-up">Our Tours</p>
+        <h2 class="section-title fade-up">Choose your<br><em>adventure</em></h2>
+        <p class="section-intro fade-up">Every tour is a story. Which chapter will yours be?</p>
+      </div>
+    </div>
+    <div class="tour-cards">
+
+      <div class="tour-card fade-up fade-up-delay-1">
+        <div class="tour-img">
+          <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=600&q=80" alt="Funchal City Classic tour - old town cathedral" loading="lazy">
+          <div class="tour-badge">⏱ 2 hours</div>
+          <div class="tour-price-tag">From €<span>28</span>/person</div>
+        </div>
+        <div class="tour-body">
+          <h3>Funchal City Classic</h3>
+          <div class="tour-highlights">
+            <span class="tour-tag">Old Town</span>
+            <span class="tour-tag">Cathedral</span>
+            <span class="tour-tag">Viewpoints</span>
+            <span class="tour-tag">Markets</span>
+          </div>
+          <p>The perfect introduction to Funchal. Wind through the Zona Velha, past azulejo-adorned doorways, up to sweeping miradouros, and alongside the city's finest art and architecture. Your guide brings every corner to life.</p>
+          <a href="#booking" class="btn-tour">Book This Tour →</a>
+        </div>
+      </div>
+
+      <div class="tour-card fade-up fade-up-delay-2">
+        <div class="tour-img">
+          <img src="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=600&q=80" alt="Monte Toboggan Adventure tour" loading="lazy">
+          <div class="tour-badge">⏱ 3 hours</div>
+          <div class="tour-price-tag">From €<span>42</span>/person</div>
+        </div>
+        <div class="tour-body">
+          <h3>Monte Toboggan Adventure</h3>
+          <div class="tour-highlights">
+            <span class="tour-tag">Monte Palace</span>
+            <span class="tour-tag">Wicker Toboggan</span>
+            <span class="tour-tag">Gardens</span>
+            <span class="tour-tag">Cable Car</span>
+          </div>
+          <p>Ride up to the clouds, wander the breathtaking Monte Palace tropical gardens, and hurtle back down in Madeira's iconic wicker-basket toboggan sled. A genuinely unforgettable three hours with stories from someone who grew up here.</p>
+          <a href="#booking" class="btn-tour">Book This Tour →</a>
+        </div>
+      </div>
+
+      <div class="tour-card fade-up fade-up-delay-3">
+        <div class="tour-img">
+          <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600&q=80" alt="Câmara de Lobos scenic cliffs tour" loading="lazy">
+          <div class="tour-badge">⏱ Half-day</div>
+          <div class="tour-price-tag">From €<span>58</span>/person</div>
+        </div>
+        <div class="tour-body">
+          <h3>Câmara de Lobos Escape</h3>
+          <div class="tour-highlights">
+            <span class="tour-tag">Fishing Village</span>
+            <span class="tour-tag">Cliffside Views</span>
+            <span class="tour-tag">Churchill's Haunt</span>
+            <span class="tour-tag">Cabo Girão</span>
+          </div>
+          <p>Escape the city to Churchill's favourite fishing village, a riot of coloured boats, sea cliffs, and bougainvillea. Continue to Cabo Girão, one of Europe's highest sea cliffs, for views that will render you completely speechless.</p>
+          <a href="#booking" class="btn-tour">Book This Tour →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <p class="section-label fade-up">Photo Gallery</p>
+    <h2 class="section-title fade-up">Madeira through<br>our <em>tuk-tuk window</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-up">
+        <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80" alt="Funchal old town colourful streets" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-1">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80" alt="Madeira coastal cliffs" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-2">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600&q=80" alt="Câmara de Lobos fishing village" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-1">
+        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&q=80" alt="Madeira tropical gardens" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-2">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80" alt="Madeira panoramic viewpoint" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-3">
+        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&q=80" alt="Funchal harbour and cathedral" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <p class="section-label fade-up">Guest Reviews</p>
+      <h2 class="section-title fade-up">What our guests<br>are <em>saying</em></h2>
+      <p class="section-intro fade-up" style="margin: 0 auto;">Don't take our word for it — here are some of the people who've sat in the tuk-tuk and come back with stories of their own.</p>
+    </div>
+
+    <div class="reviews-track">
+
+      <div class="review-card fade-up fade-up-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <span class="review-quote-mark">"</span>
+        <blockquote>Andrea's tour was SO EXCITING and SO INTERESTING that I tipped her as much as the cost of the tour. She made us feel like we were discovering the island for the very first time.</blockquote>
+        <div class="review-author">
+          <div class="review-avatar">C</div>
+          <div>
+            <div class="review-name">Christopher S.</div>
+            <div class="review-meta">Chesterfield, England · November 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <span class="review-quote-mark">"</span>
+        <blockquote>Carla walked us up to the waiting area, showed us where to buy tickets, and was there waiting for us when we were done. We couldn't have been more pleased with the whole experience.</blockquote>
+        <div class="review-author">
+          <div class="review-avatar" style="background: var(--terra);">T</div>
+          <div>
+            <div class="review-name">Torfamm</div>
+            <div class="review-meta">Verified Guest · October 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <span class="review-quote-mark">"</span>
+        <blockquote>Vistas that buses simply cannot reach. Personal stories that made the experience feel genuinely real. This is the only way to see Funchal — trust me on that.</blockquote>
+        <div class="review-author">
+          <div class="review-avatar" style="background: var(--gold-dark);">D</div>
+          <div>
+            <div class="review-name">Duncan M.</div>
+            <div class="review-meta">Verified Guest · July 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-up fade-up-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <span class="review-quote-mark">"</span>
+        <blockquote>She knew exactly where to stop to maximise the views and nothing, absolutely nothing was too much trouble. One of the best things we did on the whole holiday.</blockquote>
+        <div class="review-author">
+          <div class="review-avatar" style="background: var(--teal-dark);">J</div>
+          <div>
+            <div class="review-name">John B.</div>
+            <div class="review-meta">Halifax, UK · February 2026</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tripadvisor-badge fade-up">
+      <div class="ta-logo">🌿</div>
+      <div class="ta-text">
+        <strong>Rated Excellent on TripAdvisor</strong>
+        <div class="ta-stars">★★★★★</div>
+        200+ five-star reviews · Travellers' Choice Award 2025
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="azulejo-strip"></div>
+
+<!-- GUIDES -->
+<section class="guides-section" id="guides">
+  <div class="container">
+    <p class="section-label fade-up">Meet the Team</p>
+    <h2 class="section-title fade-up">Your guides,<br>your <em>friends</em></h2>
+    <p class="section-intro fade-up">Every tour is led by a real Madeiran who's passionate about sharing their island. Not a script — a conversation.</p>
+    <div class="guides-grid">
+      <div class="guide-card fade-up fade-up-delay-1">
+        <div class="guide-photo">👩</div>
+        <h3>Andrea</h3>
+        <p class="guide-role">Senior Guide</p>
+        <p>"History lover, exceptional storyteller, and safer driver than most tuk-tuk operators you'll ever meet."</p>
+      </div>
+      <div class="guide-card fade-up fade-up-delay-2">
+        <div class="guide-photo" style="border-color: var(--terra);">👩‍🦱</div>
+        <h3>Carla</h3>
+        <p class="guide-role">Viewpoints Specialist</p>
+        <p>"Energetic, passionate, and knows every viewpoint, shortcut, and hidden gem in Funchal — and beyond."</p>
+      </div>
+      <div class="guide-card fade-up fade-up-delay-3">
+        <div class="guide-photo" style="border-color: var(--gold);">👨</div>
+        <h3>Luís</h3>
+        <p class="guide-role">Local Storyteller</p>
+        <p>"Born and raised in Madeira, full of personal island stories that no guidebook could ever capture."</p>
+      </div>
+      <div class="guide-card fade-up fade-up-delay-4">
+        <div class="guide-photo" style="border-color: var(--terra-light);">👨‍🦲</div>
+        <h3>Thiago</h3>
+        <p class="guide-role">History Guide</p>
+        <p>"Chatty, warm, and overflowing with historical knowledge — this guy makes ancient history feel urgent."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <p class="section-label fade-up">Getting Started</p>
+    <h2 class="section-title fade-up">Three simple steps to<br>your <em>perfect day</em></h2>
+    <div class="steps-row">
+      <div class="step-card fade-up fade-up-delay-1">
+        <div class="step-num">📅</div>
+        <h3>Book Online</h3>
+        <p>Choose your tour, pick a date and time that suits you. Got questions first? Chat with us on WhatsApp — we'll answer within minutes.</p>
+      </div>
+      <div class="step-card fade-up fade-up-delay-2">
+        <div class="step-num">📍</div>
+        <h3>We Pick You Up</h3>
+        <p>Hotel, cruise port, or anywhere in Funchal — we come to you. Cruise ship arrivals are our speciality; we'll time it perfectly around your schedule.</p>
+      </div>
+      <div class="step-card fade-up fade-up-delay-3">
+        <div class="step-num">🛺</div>
+        <h3>Explore & Enjoy</h3>
+        <p>Sit back, soak in the island, and ask absolutely anything. Your guide is here to make this the most memorable hour (or half-day) of your trip.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+  <div class="container">
+    <div class="booking-wrap">
+      <div class="booking-left">
+        <h2>Let's plan your tour</h2>
+        <p>Fill in the form and we'll be in touch within a few hours. Or if you'd prefer a faster response, tap the button below and chat with us directly on WhatsApp — it's the quickest way to get going.</p>
+        <p style="font-size:0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem;">🛳️ Cruise ship arrivals welcome - we'll time it perfectly.</p>
+        <a href="https://wa.me/351910000000" class="wa-btn" target="_blank" rel="noopener">
+          💬 Chat with Us on WhatsApp
+        </a>
+      </div>
+      <div class="booking-right">
+        <h3>Send an Enquiry</h3>
+        <p>We'll confirm your booking within a few hours.</p>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="e.g. Sarah Johnson" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="sarah@email.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" placeholder="+44 7700 900000">
+            </div>
+            <div class="form-group">
+              <label>Preferred Tour</label>
+              <select>
+                <option value="">Select a tour…</option>
+                <option>Funchal City Classic (2h)</option>
+                <option>Monte Toboggan Adventure (3h)</option>
+                <option>Câmara de Lobos Escape (Half-day)</option>
+                <option>Custom / Let's Chat</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Date</label>
+              <input type="date">
+            </div>
+            <div class="form-group">
+              <label>Group Size</label>
+              <select>
+                <option>1–2 people</option>
+                <option>3–4 people</option>
+                <option>5–6 people</option>
+                <option>7+ people</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Message (optional)</label>
+              <textarea placeholder="Cruise ship arrival? Hotel pick-up? Special requests? Let us know…"></textarea>
+            </div>
+          </div>
+          <p class="form-note">🛳️ Arriving by cruise ship? Just mention your ship name and arrival time in your message.</p>
+          <button type="submit" class="btn-submit">Send My Enquiry →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-azulejo"></div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="color: white;">🛺 Tuk <span>Madeira</span></a>
+        <p>Funchal's most personal way to explore. Local guides. Hidden streets. Unforgettable views. Your adventure starts here.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" title="Instagram" aria-label="Instagram">📸</a>
+          <a href="#" class="social-icon" title="Facebook" aria-label="Facebook">👍</a>
+          <a href="#" class="social-icon" title="TripAdvisor" aria-label="TripAdvisor">🌿</a>
+          <a href="#" class="social-icon" title="WhatsApp" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Tours</h4>
+        <ul>
+          <li><a href="#tours">Funchal City Classic</a></li>
+          <li><a href="#tours">Monte Toboggan Adventure</a></li>
+          <li><a href="#tours">Câmara de Lobos Escape</a></li>
+          <li><a href="#booking">Custom Tour</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#guides">Our Guides</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#booking">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@tukmadeira.com">hello@tukmadeira.com</a></li>
+          <li><a href="tel:+351910000000">+351 910 000 000</a></li>
+          <li><a href="#">Funchal, Madeira</a></li>
+          <li><a href="#">Portugal 🇵🇹</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>© 2026 Tuk Madeira City Tours. All rights reserved.</span>
+      <span>🌿 Made with love in Funchal, Madeira</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/351910000000" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger (mobile)
+  const hamburger = document.getElementById('hamburger');
+  hamburger.addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    const isOpen = links.style.display === 'flex';
+    links.style.cssText = isOpen
+      ? ''
+      : 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(250,247,240,0.97);backdrop-filter:blur(20px);padding:2rem;gap:1.5rem;border-bottom:1px solid rgba(10,126,140,0.1);z-index:999;';
+    if (!isOpen) {
+      links.querySelectorAll('a').forEach(a => { a.style.color = 'var(--charcoal)'; a.style.fontSize = '1.1rem'; });
+    }
+  });
+
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✅ Enquiry Sent! We\'ll be in touch soon.';
+    btn.style.background = '#1a8a50';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send My Enquiry →';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 4000);
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Close mobile menu if open
+        const links = document.querySelector('.nav-links');
+        if (window.innerWidth < 768) links.style.cssText = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>
